@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>타대오조 청소 구역 체크</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1b2430;
+      --sub: #64748b;
+      --border: #e5e8ee;
+      --primary: #2f5d50;
+      --primary-light: #ebf3f0;
+      --primary-dark: #23473d;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --done-bg: #f1f5f4;
+      --done-text: #2f5d50;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
+    .sync-banner.live {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .header-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .date-input {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .progress-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-remain {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e9edf2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .name-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .name-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fcfcfd;
+      outline: none;
+      transition: border-color 0.15s ease;
+      min-height: 46px;
+    }
+
+    .name-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .name-hint {
+      margin: 7px 0 0;
+      font-size: 12px;
+      color: var(--sub);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 42px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .zone-group {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .zone-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .zone-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .zone-count.complete {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      min-height: 52px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .task-item:active {
+      transform: scale(0.985);
+    }
+
+    .task-item.assigned {
+      background: var(--done-bg);
+      border-color: #c8dcd5;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .task-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      background: #fff;
+    }
+
+    .task-item.assigned .task-check {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .task-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .task-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge-empty {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-order {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .badge-person {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .bottom-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-copy {
+      flex: 1;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 13px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 48px;
+    }
+
+    .btn-copy:active {
+      background: var(--primary-dark);
+    }
+
+    .btn-reset {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--sub);
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 48px;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(27, 36, 48, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 340px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .modal-btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="syncBanner" class="sync-banner">
+      미리보기 모드 (실시간 DB 연결 전 · 현재 기기에만 저장)
+    </div>
+
+    <div class="header-card">
+      <div class="header-top">
+        <div>
+          <h1>타대오조 청소 구역 체크</h1>
+          <p class="subtitle">출석하신 순서대로 남은 구역을 눌러 체크해 주세요</p>
+        </div>
+        <input id="dateInput" class="date-input" type="date" aria-label="청소 날짜" />
+      </div>
+      <div class="progress-row">
+        <span id="progressLabel" class="progress-label">0 / 14 배정 완료</span>
+        <span id="progressRemain" class="progress-remain">14곳 남음</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="name-card">
+      <label for="userNameInput" class="name-label">내 이름 (또는 세례명)</label>
+      <div class="name-row">
+        <input
+          id="userNameInput"
+          class="name-input"
+          type="text"
+          placeholder="예: 김주영"
+          maxlength="20"
+          autocomplete="name"
+        />
+      </div>
+      <p class="name-hint">이름을 적어 두고 아래 빈 구역을 누르면 출석 순서대로 자동 배정돼요.</p>
+    </div>
+
+    <div class="filter-tabs" role="tablist">
+      <button class="filter-btn active" data-filter="all" type="button">전체 (14)</button>
+      <button class="filter-btn" data-filter="open" type="button">남은 구역</button>
+      <button class="filter-btn" data-filter="done" type="button">배정 완료</button>
+    </div>
+
+    <div id="zonesContainer"></div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <button id="copyBtn" class="btn-copy" type="button">배정 결과 복사</button>
+      <button id="resetBtn" class="btn-reset" type="button">초기화</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="modalTitle">확인</h2>
+      <p id="modalDesc"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="modal-btn" type="button">닫기</button>
+        <button id="modalConfirm" class="modal-btn danger" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    /**
+     * [실시간 동기화 설정]
+     * Firebase 콘솔 → 프로젝트 설정 → 웹 앱 추가 → firebaseConfig 값을 아래에 넣으면
+     * 여러 사람 휴대폰에서 실시간으로 같은 구역 체크 상태를 공유합니다.
+     * (databaseURL이 있는 Realtime Database 사용 권장)
+     */
+    const FIREBASE_CONFIG = {
+      // apiKey: "",
+      // authDomain: "",
+      // databaseURL: "",
+      // projectId: "",
+      // storageBucket: "",
+      // messagingSenderId: "",
+      // appId: ""
+    };
+
+    const ZONE_GROUPS = [
+      {
+        id: "2f-left",
+        title: "2층 성전 (왼쪽)",
+        tasks: [
+          { id: "2f_l_broom", label: "빗자루" },
+          { id: "2f_l_mop", label: "대걸레" },
+          { id: "2f_l_rag", label: "손걸레" }
+        ]
+      },
+      {
+        id: "2f-right",
+        title: "2층 성전 (오른쪽)",
+        tasks: [
+          { id: "2f_r_broom", label: "빗자루" },
+          { id: "2f_r_mop", label: "대걸레" },
+          { id: "2f_r_rag", label: "손걸레" }
+        ]
+      },
+      {
+        id: "3f-sanctuary",
+        title: "3층 성전",
+        tasks: [
+          { id: "3f_broom", label: "빗자루" },
+          { id: "3f_mop", label: "대걸레" },
+          { id: "3f_rag", label: "손걸레" }
+        ]
+      },
+      {
+        id: "3f-1f-stairs",
+        title: "3층~1층 계단 + 복도",
+        tasks: [
+          { id: "3f_1f_broom", label: "빗자루" },
+          { id: "3f_1f_mop", label: "대걸레" }
+        ]
+      },
+      {
+        id: "1f-b1-stairs",
+        title: "1층 계단~지하1층 복도",
+        tasks: [
+          { id: "1f_b1_broom", label: "빗자루" },
+          { id: "1f_b1_mop", label: "대걸레" }
+        ]
+      },
+      {
+        id: "b1-restroom",
+        title: "지하1층 화장실",
+        tasks: [
+          { id: "b1_restroom_clean", label: "화장실 청소" }
+        ]
+      }
+    ];
+
+    const ALL_TASKS = ZONE_GROUPS.flatMap((g) =>
+      g.tasks.map((t) => ({ ...t, groupTitle: g.title }))
+    );
+
+    const NAME_STORAGE_KEY = "cleaning_check_my_name";
+    const DATE_STORAGE_PREFIX = "cleaning_check_state_";
+
+    const syncBanner = document.getElementById("syncBanner");
+    const dateInput = document.getElementById("dateInput");
+    const userNameInput = document.getElementById("userNameInput");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressRemain = document.getElementById("progressRemain");
+    const progressFill = document.getElementById("progressFill");
+    const zonesContainer = document.getElementById("zonesContainer");
+    const copyBtn = document.getElementById("copyBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const toastEl = document.getElementById("toast");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalCancel = document.getElementById("modalCancel");
+    const modalConfirm = document.getElementById("modalConfirm");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+    let currentFilter = "all";
+    let currentDate = getDefaultDate();
+    let assignments = {}; // { taskId: { name, order, at } }
+    let firebaseReady = false;
+    let dbRefFn = null;
+    let dbSetFn = null;
+    let dbRemoveFn = null;
+    let db = null;
+    let unsubscribe = null;
+    let pendingModalAction = null;
+    let toastTimer = null;
+
+    function getDefaultDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function openModal(title, desc, confirmLabel, onConfirm) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalConfirm.textContent = confirmLabel;
+      pendingModalAction = onConfirm;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      pendingModalAction = null;
+    }
+
+    modalCancel.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    modalConfirm.addEventListener("click", () => {
+      const fn = pendingModalAction;
+      closeModal();
+      if (typeof fn === "function") fn();
+    });
+
+    function loadLocalState(date) {
+      try {
+        const raw = localStorage.getItem(DATE_STORAGE_PREFIX + date);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalState(date, data) {
+      try {
+        localStorage.setItem(DATE_STORAGE_PREFIX + date, JSON.stringify(data));
+      } catch {}
+    }
+
+    function getNextOrder() {
+      const orders = Object.values(assignments)
+        .map((v) => Number(v.order) || 0)
+        .filter((n) => n > 0);
+      return orders.length ? Math.max(...orders) + 1 : 1;
+    }
+
+    async function assignTask(taskId, name) {
+      const entry = {
+        name,
+        order: getNextOrder(),
+        at: Date.now()
+      };
+      if (firebaseReady && db) {
+        await dbSetFn(dbRefFn(db, `cleaning/${currentDate}/${taskId}`), entry);
+      } else {
+        assignments = { ...assignments, [taskId]: entry };
+        saveLocalState(currentDate, assignments);
+        render();
+      }
+      const task = ALL_TASKS.find((t) => t.id === taskId);
+      showToast(`${entry.order}번 ${name}님 · ${task ? task.label : "배정"} 완료`);
+    }
+
+    async function unassignTask(taskId) {
+      if (firebaseReady && db) {
+        await dbRemoveFn(dbRefFn(db, `cleaning/${currentDate}/${taskId}`));
+      } else {
+        const next = { ...assignments };
+        delete next[taskId];
+        assignments = next;
+        saveLocalState(currentDate, assignments);
+        render();
+      }
+      showToast("배정이 취소되었어요");
+    }
+
+    async function resetDate() {
+      if (firebaseReady && db) {
+        await dbRemoveFn(dbRefFn(db, `cleaning/${currentDate}`));
+      } else {
+        assignments = {};
+        saveLocalState(currentDate, assignments);
+        render();
+      }
+      showToast("오늘 배정을 모두 초기화했어요");
+    }
+
+    function render() {
+      const total = ALL_TASKS.length;
+      const doneCount = ALL_TASKS.filter((t) => Boolean(assignments[t.id])).length;
+      const remainCount = total - doneCount;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      progressLabel.textContent = `${doneCount} / ${total} 배정 완료`;
+      progressRemain.textContent = remainCount === 0 ? "모두 배정됨!" : `${remainCount}곳 남음`;
+      progressFill.style.width = `${pct}%`;
+
+      filterButtons.forEach((btn) => {
+        const mode = btn.dataset.filter;
+        btn.classList.toggle("active", mode === currentFilter);
+        if (mode === "all") btn.textContent = `전체 (${total})`;
+        if (mode === "open") btn.textContent = `남은 구역 (${remainCount})`;
+        if (mode === "done") btn.textContent = `배정 완료 (${doneCount})`;
+      });
+
+      zonesContainer.innerHTML = "";
+      let visibleGroupCount = 0;
+
+      for (const group of ZONE_GROUPS) {
+        const filteredTasks = group.tasks.filter((t) => {
+          const isDone = Boolean(assignments[t.id]);
+          if (currentFilter === "open") return !isDone;
+          if (currentFilter === "done") return isDone;
+          return true;
+        });
+
+        if (!filteredTasks.length) continue;
+        visibleGroupCount += 1;
+
+        const groupDone = group.tasks.filter((t) => Boolean(assignments[t.id])).length;
+        const card = document.createElement("section");
+        card.className = "zone-group";
+
+        const header = document.createElement("div");
+        header.className = "zone-header";
+
+        const title = document.createElement("h2");
+        title.className = "zone-title";
+        title.textContent = group.title;
+
+        const count = document.createElement("span");
+        count.className = "zone-count" + (groupDone === group.tasks.length ? " complete" : "");
+        count.textContent = `${groupDone}/${group.tasks.length}`;
+
+        header.appendChild(title);
+        header.appendChild(count);
+        card.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "task-list";
+
+        for (const task of filteredTasks) {
+          const info = assignments[task.id];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "task-item" + (info ? " assigned" : "");
+
+          const left = document.createElement("div");
+          left.className = "task-left";
+
+          const check = document.createElement("span");
+          check.className = "task-check";
+          check.textContent = info ? "✓" : "";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "task-name";
+          nameSpan.textContent = task.label;
+
+          left.appendChild(check);
+          left.appendChild(nameSpan);
+
+          const right = document.createElement("div");
+          right.className = "task-right";
+
+          if (info) {
+            const orderBadge = document.createElement("span");
+            orderBadge.className = "badge-order";
+            orderBadge.textContent = `#${info.order || "-"}`;
+
+            const personSpan = document.createElement("span");
+            personSpan.className = "badge-person";
+            personSpan.textContent = info.name;
+
+            right.appendChild(orderBadge);
+            right.appendChild(personSpan);
+          } else {
+            const emptyBadge = document.createElement("span");
+            emptyBadge.className = "badge-empty";
+            emptyBadge.textContent = "선택하기";
+            right.appendChild(emptyBadge);
+          }
+
+          btn.appendChild(left);
+          btn.appendChild(right);
+
+          btn.addEventListener("click", () => {
+            if (info) {
+              openModal(
+                "구역 배정 취소",
+                `[${group.title} · ${task.label}] ${info.name}님 배정을 취소하고 빈 구역으로 되돌릴까요?`,
+                "취소하기",
+                () => unassignTask(task.id)
+              );
+              return;
+            }
+            const myName = userNameInput.value.trim();
+            if (!myName) {
+              userNameInput.focus();
+              showToast("위 칸에 이름을 먼저 입력해 주세요!");
+              return;
+            }
+            assignTask(task.id, myName);
+          });
+
+          list.appendChild(btn);
+        }
+
+        card.appendChild(list);
+        zonesContainer.appendChild(card);
+      }
+
+      if (visibleGroupCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          currentFilter === "open"
+            ? "모든 청소 구역 배정이 끝났어요!"
+            : "아직 배정된 구역이 없어요.";
+        zonesContainer.appendChild(empty);
+      }
+    }
+
+    function buildSummaryText() {
+      const lines = [`[${currentDate}] 타대오조 청소 구역 배정 현황`, ""];
+      for (const group of ZONE_GROUPS) {
+        lines.push(`■ ${group.title}`);
+        for (const t of group.tasks) {
+          const info = assignments[t.id];
+          lines.push(info ? `- ${t.label}: ${info.name} (#${info.order})` : `- ${t.label}: (미배정)`);
+        }
+        lines.push("");
+      }
+      const doneCount = ALL_TASKS.filter((t) => Boolean(assignments[t.id])).length;
+      lines.push(`완료 ${doneCount} / ${ALL_TASKS.length}곳`);
+      return lines.join("\n");
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      const text = buildSummaryText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("배정 결과를 복사했어요! 단톡방에 붙여넣으세요");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("배정 결과를 복사했어요!");
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      openModal(
+        "오늘 배정 초기화",
+        `${currentDate}의 청소 구역 배정을 모두 비울까요? 되돌릴 수 없어요.`,
+        "전체 초기화",
+        () => resetDate()
+      );
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    userNameInput.addEventListener("input", () => {
+      try {
+        localStorage.setItem(NAME_STORAGE_KEY, userNameInput.value.trim());
+      } catch {}
+    });
+
+    dateInput.addEventListener("change", () => {
+      currentDate = dateInput.value || getDefaultDate();
+      subscribeCurrentDate();
+    });
+
+    function subscribeCurrentDate() {
+      if (typeof unsubscribe === "function") {
+        unsubscribe();
+        unsubscribe = null;
+      }
+      if (firebaseReady && db) {
+        const dateRef = dbRefFn(db, `cleaning/${currentDate}`);
+        unsubscribe = window.__onValue(dateRef, (snapshot) => {
+          assignments = snapshot.val() || {};
+          render();
+        });
+      } else {
+        assignments = loadLocalState(currentDate);
+        render();
+      }
+    }
+
+    async function init() {
+      dateInput.value = currentDate;
+      try {
+        const savedName = localStorage.getItem(NAME_STORAGE_KEY);
+        if (savedName) userNameInput.value = savedName;
+      } catch {}
+
+      const hasConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
+      if (hasConfig) {
+        try {
+          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+          const { getDatabase, ref, set, remove, onValue } = await import(
+            "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"
+          );
+          const app = initializeApp(FIREBASE_CONFIG);
+          db = getDatabase(app);
+          dbRefFn = ref;
+          dbSetFn = set;
+          dbRemoveFn = remove;
+          window.__onValue = onValue;
+          firebaseReady = true;
+          syncBanner.textContent = "실시간 동기화 연결됨 · 모든 참여자 화면에 바로 반영";
+          syncBanner.classList.add("live");
+        } catch (err) {
+          syncBanner.textContent = "실시간 DB 연결 오류 · 임시로 기기 저장 모드로 동작";
+        }
+      }
+
+      subscribeCurrentDate();
+    }
+
+    init();
+  </script>
+</body>
+</html>
