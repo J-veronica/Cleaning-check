@@ -10,18 +10,17 @@
       --card: #ffffff;
       --text: #1b2430;
       --sub: #64748b;
-      --border: #e5e8ee;
+      --border: #e2e7ee;
       --primary: #2f5d50;
-      --primary-light: #ebf3f0;
+      --primary-light: #e8f2ee;
       --primary-dark: #23473d;
       --accent: #b45309;
       --accent-bg: #fef3c7;
       --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --done-bg: #f1f5f4;
-      --done-text: #2f5d50;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.03);
-      --radius: 16px;
+      --done-bg: #eaf3f0;
+      --done-border: #8eb5a8;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --radius: 13px;
     }
 
     * {
@@ -35,30 +34,29 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.45;
+      line-height: 1.3;
       overflow-x: hidden;
     }
 
     body {
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(74px + env(safe-area-inset-bottom));
     }
 
     .container {
       max-width: 560px;
       margin: 0 auto;
-      padding: 16px 16px 24px;
+      padding: 10px 12px 16px;
     }
 
     .sync-banner {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
       background: var(--accent-bg);
       color: var(--accent);
     }
@@ -68,35 +66,29 @@
       color: var(--primary);
     }
 
-    .header-card {
+    .top-card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 18px 18px 16px;
+      padding: 12px 13px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .header-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
-    }
-
-    .subtitle {
-      margin: 3px 0 0;
-      font-size: 13px;
-      color: var(--sub);
     }
 
     .date-input {
@@ -104,40 +96,39 @@
       border: 1px solid var(--border);
       background: #f8fafc;
       color: var(--text);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 13px;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
       font-weight: 600;
       font-family: inherit;
       flex-shrink: 0;
-      min-height: 36px;
     }
 
     .progress-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 7px;
+      font-size: 12px;
+      margin-bottom: 5px;
     }
 
     .progress-label {
-      font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--primary);
     }
 
     .progress-remain {
-      font-size: 13px;
       color: var(--sub);
       font-weight: 600;
     }
 
     .progress-track {
       width: 100%;
-      height: 8px;
+      height: 6px;
       background: #e9edf2;
       border-radius: 999px;
       overflow: hidden;
+      margin-bottom: 10px;
     }
 
     .progress-fill {
@@ -148,41 +139,31 @@
       transition: width 0.25s ease;
     }
 
-    .name-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .name-label {
-      display: block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .name-row {
-      display: flex;
-      gap: 8px;
+      color: var(--sub);
+      flex-shrink: 0;
     }
 
     .name-input {
       flex: 1;
       min-width: 0;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 15px;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 14px;
       font-family: inherit;
       color: var(--text);
       background: #fcfcfd;
       outline: none;
-      transition: border-color 0.15s ease;
-      min-height: 46px;
+      min-height: 38px;
     }
 
     .name-input:focus {
@@ -190,16 +171,10 @@
       background: #fff;
     }
 
-    .name-hint {
-      margin: 7px 0 0;
-      font-size: 12px;
-      color: var(--sub);
-    }
-
     .filter-tabs {
       display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 8px;
     }
 
     .filter-btn {
@@ -207,14 +182,13 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--sub);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 10px 8px;
-      border-radius: 11px;
+      padding: 7px 6px;
+      border-radius: 9px;
       cursor: pointer;
       font-family: inherit;
-      min-height: 42px;
-      transition: all 0.15s ease;
+      min-height: 34px;
     }
 
     .filter-btn.active {
@@ -223,35 +197,40 @@
       border-color: var(--primary);
     }
 
+    .zones-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     .zone-group {
       background: var(--card);
       border-radius: var(--radius);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 10px 11px;
     }
 
     .zone-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .zone-title {
       margin: 0;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text);
     }
 
     .zone-count {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--sub);
       background: #f1f5f9;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
@@ -260,109 +239,88 @@
       color: var(--primary);
     }
 
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .task-grid {
+      display: grid;
+      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .task-item {
+    .task-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .task-grid.cols-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-chip {
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border-radius: 10px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
       font-family: inherit;
-      font-size: 15px;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
-      min-height: 52px;
+      min-height: 54px;
+      min-width: 0;
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .task-item:active {
-      transform: scale(0.985);
+    .task-chip:active {
+      transform: scale(0.97);
     }
 
-    .task-item.assigned {
+    .task-chip.assigned {
       background: var(--done-bg);
-      border-color: #c8dcd5;
-    }
-
-    .task-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .task-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 2px solid #cbd5e1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      background: #fff;
-    }
-
-    .task-item.assigned .task-check {
-      border-color: var(--primary);
-      background: var(--primary);
+      border-color: var(--done-border);
     }
 
     .task-name {
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    .task-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+    .task-chip.assigned .task-name {
+      color: var(--primary);
     }
 
-    .badge-empty {
-      font-size: 12px;
+    .task-status {
+      font-size: 11px;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-light);
-      padding: 4px 10px;
+      padding: 1px 7px;
       border-radius: 999px;
-    }
-
-    .badge-order {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .badge-person {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      max-width: 120px;
+      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
+    .task-chip.assigned .task-status {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+    }
+
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 28px 16px;
       color: var(--sub);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       background: var(--card);
       border: 1px dashed var(--border);
@@ -377,7 +335,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       z-index: 20;
     }
 
@@ -385,7 +343,7 @@
       max-width: 560px;
       margin: 0 auto;
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn-copy {
@@ -393,13 +351,13 @@
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 10px;
+      padding: 11px 14px;
       cursor: pointer;
       font-family: inherit;
-      min-height: 48px;
+      min-height: 44px;
     }
 
     .btn-copy:active {
@@ -410,26 +368,26 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--sub);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      border-radius: 12px;
-      padding: 13px 14px;
+      border-radius: 10px;
+      padding: 11px 12px;
       cursor: pointer;
       font-family: inherit;
-      min-height: 48px;
+      min-height: 44px;
       flex-shrink: 0;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(80px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(12px);
+      bottom: calc(68px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(10px);
       background: rgba(27, 36, 48, 0.92);
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -460,41 +418,41 @@
 
     .modal {
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
       background: #fff;
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 18px;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
     }
 
     .modal h2 {
-      margin: 0 0 8px;
-      font-size: 17px;
+      margin: 0 0 6px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
     }
 
     .modal p {
-      margin: 0 0 18px;
-      font-size: 14px;
+      margin: 0 0 16px;
+      font-size: 13px;
       color: var(--sub);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .modal-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
     }
 
     .modal-btn {
       flex: 1;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
-      min-height: 44px;
+      min-height: 42px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
@@ -509,16 +467,11 @@
 </head>
 <body>
   <div class="container">
-    <div id="syncBanner" class="sync-banner">
-      미리보기 모드 (실시간 DB 연결 전 · 현재 기기에만 저장)
-    </div>
+    <div id="syncBanner" class="sync-banner">실시간 DB 연결 중...</div>
 
-    <div class="header-card">
+    <div class="top-card">
       <div class="header-top">
-        <div>
-          <h1>타대오조 청소 구역 체크</h1>
-          <p class="subtitle">출석하신 순서대로 남은 구역을 눌러 체크해 주세요</p>
-        </div>
+        <h1>타대오조 청소 구역 체크</h1>
         <input id="dateInput" class="date-input" type="date" aria-label="청소 날짜" />
       </div>
       <div class="progress-row">
@@ -528,21 +481,17 @@
       <div class="progress-track">
         <div id="progressFill" class="progress-fill"></div>
       </div>
-    </div>
-
-    <div class="name-card">
-      <label for="userNameInput" class="name-label">내 이름 (또는 세례명)</label>
       <div class="name-row">
+        <label for="userNameInput" class="name-label">이름</label>
         <input
           id="userNameInput"
           class="name-input"
           type="text"
-          placeholder="예: 김주영"
+          placeholder="이름 입력 후 아래 빈 구역을 누르세요"
           maxlength="20"
           autocomplete="name"
         />
       </div>
-      <p class="name-hint">이름을 적어 두고 아래 빈 구역을 누르면 출석 순서대로 자동 배정돼요.</p>
     </div>
 
     <div class="filter-tabs" role="tablist">
@@ -551,7 +500,7 @@
       <button class="filter-btn" data-filter="done" type="button">배정 완료</button>
     </div>
 
-    <div id="zonesContainer"></div>
+    <div id="zonesContainer" class="zones-wrap"></div>
   </div>
 
   <div class="bottom-bar">
@@ -575,12 +524,6 @@
   </div>
 
   <script type="module">
-    /**
-     * [실시간 동기화 설정]
-     * Firebase 콘솔 → 프로젝트 설정 → 웹 앱 추가 → firebaseConfig 값을 아래에 넣으면
-     * 여러 사람 휴대폰에서 실시간으로 같은 구역 체크 상태를 공유합니다.
-     * (databaseURL이 있는 Realtime Database 사용 권장)
-     */
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyC-OD-BH2lc4gXU9rZdBxQn3CG_p1ItJsc",
       authDomain: "cleaning-d0e4f.firebaseapp.com",
@@ -596,6 +539,7 @@
       {
         id: "2f-left",
         title: "2층 성전 (왼쪽)",
+        cols: 3,
         tasks: [
           { id: "2f_l_broom", label: "빗자루" },
           { id: "2f_l_mop", label: "대걸레" },
@@ -605,6 +549,7 @@
       {
         id: "2f-right",
         title: "2층 성전 (오른쪽)",
+        cols: 3,
         tasks: [
           { id: "2f_r_broom", label: "빗자루" },
           { id: "2f_r_mop", label: "대걸레" },
@@ -614,6 +559,7 @@
       {
         id: "3f-sanctuary",
         title: "3층 성전",
+        cols: 3,
         tasks: [
           { id: "3f_broom", label: "빗자루" },
           { id: "3f_mop", label: "대걸레" },
@@ -623,6 +569,7 @@
       {
         id: "3f-1f-stairs",
         title: "3층~1층 계단 + 복도",
+        cols: 2,
         tasks: [
           { id: "3f_1f_broom", label: "빗자루" },
           { id: "3f_1f_mop", label: "대걸레" }
@@ -631,6 +578,7 @@
       {
         id: "1f-b1-stairs",
         title: "1층 계단~지하1층 복도",
+        cols: 2,
         tasks: [
           { id: "1f_b1_broom", label: "빗자루" },
           { id: "1f_b1_mop", label: "대걸레" }
@@ -639,6 +587,7 @@
       {
         id: "b1-restroom",
         title: "지하1층 화장실",
+        cols: 1,
         tasks: [
           { id: "b1_restroom_clean", label: "화장실 청소" }
         ]
@@ -671,7 +620,7 @@
 
     let currentFilter = "all";
     let currentDate = getDefaultDate();
-    let assignments = {}; // { taskId: { name, order, at } }
+    let assignments = {};
     let firebaseReady = false;
     let dbRefFn = null;
     let dbSetFn = null;
@@ -693,7 +642,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
     function openModal(title, desc, confirmLabel, onConfirm) {
@@ -755,7 +704,7 @@
         render();
       }
       const task = ALL_TASKS.find((t) => t.id === taskId);
-      showToast(`${entry.order}번 ${name}님 · ${task ? task.label : "배정"} 완료`);
+      showToast(`#${entry.order} ${name}님 · ${task ? task.label : "배정"} 완료`);
     }
 
     async function unassignTask(taskId) {
@@ -833,52 +782,26 @@
         header.appendChild(count);
         card.appendChild(header);
 
-        const list = document.createElement("div");
-        list.className = "task-list";
+        const grid = document.createElement("div");
+        const cols = currentFilter === "all" ? group.cols : Math.min(group.cols, filteredTasks.length);
+        grid.className = "task-grid" + (cols === 2 ? " cols-2" : cols === 1 ? " cols-1" : "");
 
         for (const task of filteredTasks) {
           const info = assignments[task.id];
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "task-item" + (info ? " assigned" : "");
-
-          const left = document.createElement("div");
-          left.className = "task-left";
-
-          const check = document.createElement("span");
-          check.className = "task-check";
-          check.textContent = info ? "✓" : "";
+          btn.className = "task-chip" + (info ? " assigned" : "");
 
           const nameSpan = document.createElement("span");
           nameSpan.className = "task-name";
-          nameSpan.textContent = task.label;
+          nameSpan.textContent = info ? `✓ ${task.label}` : task.label;
 
-          left.appendChild(check);
-          left.appendChild(nameSpan);
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "task-status";
+          statusSpan.textContent = info ? `#${info.order || "-"} ${info.name}` : "선택";
 
-          const right = document.createElement("div");
-          right.className = "task-right";
-
-          if (info) {
-            const orderBadge = document.createElement("span");
-            orderBadge.className = "badge-order";
-            orderBadge.textContent = `#${info.order || "-"}`;
-
-            const personSpan = document.createElement("span");
-            personSpan.className = "badge-person";
-            personSpan.textContent = info.name;
-
-            right.appendChild(orderBadge);
-            right.appendChild(personSpan);
-          } else {
-            const emptyBadge = document.createElement("span");
-            emptyBadge.className = "badge-empty";
-            emptyBadge.textContent = "선택하기";
-            right.appendChild(emptyBadge);
-          }
-
-          btn.appendChild(left);
-          btn.appendChild(right);
+          btn.appendChild(nameSpan);
+          btn.appendChild(statusSpan);
 
           btn.addEventListener("click", () => {
             if (info) {
@@ -899,10 +822,10 @@
             assignTask(task.id, myName);
           });
 
-          list.appendChild(btn);
+          grid.appendChild(btn);
         }
 
-        card.appendChild(list);
+        card.appendChild(grid);
         zonesContainer.appendChild(card);
       }
 
@@ -936,7 +859,7 @@
       const text = buildSummaryText();
       try {
         await navigator.clipboard.writeText(text);
-        showToast("배정 결과를 복사했어요! 단톡방에 붙여넣으세요");
+        showToast("배정 결과를 복사했어요!");
       } catch {
         const ta = document.createElement("textarea");
         ta.value = text;
@@ -1013,10 +936,10 @@
           dbRemoveFn = remove;
           window.__onValue = onValue;
           firebaseReady = true;
-          syncBanner.textContent = "실시간 동기화 연결됨 · 모든 참여자 화면에 바로 반영";
+          syncBanner.textContent = "실시간 동기화 연결됨";
           syncBanner.classList.add("live");
         } catch (err) {
-          syncBanner.textContent = "실시간 DB 연결 오류 · 임시로 기기 저장 모드로 동작";
+          syncBanner.textContent = "실시간 DB 연결 오류 (기기 저장 모드)";
         }
       }
 
