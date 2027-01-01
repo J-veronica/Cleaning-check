@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>타대오조 청소 구역 체크</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f5f3ee;
@@ -36,13 +39,13 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.3;
+      font-family: "Gowun Dodum", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.35;
       overflow-x: hidden;
     }
 
     body {
-      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
     .container {
@@ -78,16 +81,16 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11px;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--sub);
       letter-spacing: 0.01em;
     }
 
     .live-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #d9a441;
       flex-shrink: 0;
@@ -100,10 +103,12 @@
 
     h1 {
       margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       color: var(--text);
+      line-height: 1.2;
     }
 
     .date-badge {
@@ -111,9 +116,10 @@
       color: #8c652b;
       border: 1px solid #ead9b8;
       border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 800;
+      padding: 6px 12px;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -122,18 +128,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 14px;
       margin-bottom: 6px;
     }
 
     .progress-label {
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-weight: 400;
       color: var(--primary);
+      font-size: 15px;
     }
 
     .progress-remain {
       color: var(--sub);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .progress-track {
@@ -171,9 +179,9 @@
     }
 
     .name-icon {
-      font-size: 14px;
+      font-size: 16px;
       flex-shrink: 0;
-      opacity: 0.78;
+      opacity: 0.82;
     }
 
     .name-input {
@@ -181,18 +189,18 @@
       min-width: 0;
       border: none;
       background: transparent;
-      padding: 7px 0;
-      font-size: 14px;
+      padding: 8px 0;
+      font-size: 16.5px;
       font-weight: 600;
       font-family: inherit;
       color: var(--text);
       outline: none;
-      min-height: 34px;
+      min-height: 38px;
     }
 
     .name-input::placeholder {
-      color: #939d96;
-      font-weight: 500;
+      color: #8d9790;
+      font-weight: 400;
     }
 
     .filter-tabs {
@@ -209,13 +217,13 @@
       border: none;
       background: transparent;
       color: var(--sub);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 6px;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 8px 6px;
       border-radius: 9px;
       cursor: pointer;
-      font-family: inherit;
-      min-height: 33px;
+      min-height: 36px;
       transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -263,33 +271,35 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 12px;
+      font-weight: 400;
       color: var(--primary);
       background: var(--primary-light);
-      border-radius: 6px;
-      padding: 3px 6px;
+      border-radius: 7px;
+      padding: 3px 7px;
       letter-spacing: 0.02em;
       flex-shrink: 0;
     }
 
     .zone-title {
       margin: 0;
-      font-size: 13.5px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 16.5px;
+      font-weight: 400;
       color: var(--text);
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      word-break: keep-all;
     }
 
     .zone-count {
-      font-size: 11px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 13px;
+      font-weight: 400;
       color: var(--sub);
       background: #f3f1eb;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -309,10 +319,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
       color: #a4afa8;
-      width: 12px;
+      width: 13px;
       flex-shrink: 0;
       user-select: none;
     }
@@ -328,16 +338,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 9px 5px;
-      border-radius: 12px;
+      gap: 5px;
+      padding: 10px 5px;
+      border-radius: 13px;
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
       font-family: inherit;
       text-align: center;
       cursor: pointer;
-      min-height: 58px;
+      min-height: 64px;
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -361,8 +371,9 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 12.5px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 15.5px;
+      font-weight: 400;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -379,11 +390,11 @@
     }
 
     .task-status {
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-light);
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       max-width: 100%;
       overflow: hidden;
@@ -394,22 +405,22 @@
     .task-chip.assigned .task-status {
       background: var(--primary);
       color: #fff;
-      padding: 2px 7px;
+      padding: 2px 8px;
     }
 
     .task-chip.locked .task-status {
       background: #e6e2d8;
-      color: #767f79;
+      color: #6e7771;
       font-weight: 600;
-      font-size: 10.5px;
-      padding: 2px 6px;
+      font-size: 11.5px;
+      padding: 2px 7px;
     }
 
     .empty-state {
       text-align: center;
-      padding: 30px 16px;
+      padding: 32px 16px;
       color: var(--sub);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       background: var(--card);
       border: 1px dashed var(--border);
@@ -440,13 +451,13 @@
       border: none;
       background: linear-gradient(135deg, var(--primary), var(--primary-mid));
       color: #fff;
-      font-size: 14px;
-      font-weight: 800;
-      border-radius: 12px;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      border-radius: 13px;
       padding: 12px 14px;
       cursor: pointer;
-      font-family: inherit;
-      min-height: 45px;
+      min-height: 48px;
       box-shadow: 0 3px 10px rgba(45, 90, 76, 0.22);
     }
 
@@ -458,26 +469,26 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--sub);
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 12px;
-      padding: 12px 13px;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      border-radius: 13px;
+      padding: 12px 15px;
       cursor: pointer;
-      font-family: inherit;
-      min-height: 45px;
+      min-height: 48px;
       flex-shrink: 0;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(72px + env(safe-area-inset-bottom));
+      bottom: calc(76px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(10px);
       background: rgba(31, 41, 36, 0.93);
       color: #fff;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 9px 15px;
+      padding: 10px 16px;
       border-radius: 999px;
       opacity: 0;
       pointer-events: none;
@@ -518,14 +529,15 @@
 
     .modal h2 {
       margin: 0 0 8px;
-      font-size: 16px;
-      font-weight: 800;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 20px;
+      font-weight: 400;
       color: var(--text);
     }
 
     .modal p {
       margin: 0 0 18px;
-      font-size: 13px;
+      font-size: 14.5px;
       color: var(--sub);
       line-height: 1.5;
       white-space: pre-line;
@@ -540,11 +552,11 @@
       flex: 1;
       border-radius: 11px;
       padding: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: inherit;
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
       cursor: pointer;
-      min-height: 43px;
+      min-height: 45px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
