@@ -91,17 +91,15 @@
       color: var(--text);
     }
 
-    .date-input {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
+    .date-badge {
+      background: var(--primary-light);
+      color: var(--primary);
       border-radius: 8px;
-      padding: 5px 8px;
+      padding: 5px 9px;
       font-size: 12px;
-      font-weight: 600;
-      font-family: inherit;
+      font-weight: 800;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .progress-row {
@@ -472,7 +470,7 @@
     <div class="top-card">
       <div class="header-top">
         <h1>타대오조 청소 구역 체크</h1>
-        <input id="dateInput" class="date-input" type="date" aria-label="청소 날짜" />
+        <span class="date-badge">1월 4일 (월)</span>
       </div>
       <div class="progress-row">
         <span id="progressLabel" class="progress-label">0 / 14 배정 완료</span>
@@ -601,8 +599,10 @@
     const NAME_STORAGE_KEY = "cleaning_check_my_name";
     const DATE_STORAGE_PREFIX = "cleaning_check_state_";
 
+    const FIXED_DATE = "2027-01-04";
+    const FIXED_DATE_LABEL = "2027년 1월 4일 (월)";
+
     const syncBanner = document.getElementById("syncBanner");
-    const dateInput = document.getElementById("dateInput");
     const userNameInput = document.getElementById("userNameInput");
     const progressLabel = document.getElementById("progressLabel");
     const progressRemain = document.getElementById("progressRemain");
@@ -619,7 +619,7 @@
     const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
 
     let currentFilter = "all";
-    let currentDate = getDefaultDate();
+    const currentDate = FIXED_DATE;
     let assignments = {};
     let firebaseReady = false;
     let dbRefFn = null;
@@ -841,7 +841,7 @@
     }
 
     function buildSummaryText() {
-      const lines = [`[${currentDate}] 타대오조 청소 구역 배정 현황`, ""];
+      const lines = [`[${FIXED_DATE_LABEL}] 타대오조 청소 구역 배정 현황`, ""];
       for (const group of ZONE_GROUPS) {
         lines.push(`■ ${group.title}`);
         for (const t of group.tasks) {
@@ -873,8 +873,8 @@
 
     resetBtn.addEventListener("click", () => {
       openModal(
-        "오늘 배정 초기화",
-        `${currentDate}의 청소 구역 배정을 모두 비울까요? 되돌릴 수 없어요.`,
+        "배정 초기화",
+        `${FIXED_DATE_LABEL} 청소 구역 배정을 모두 비울까요? 되돌릴 수 없어요.`,
         "전체 초기화",
         () => resetDate()
       );
@@ -891,11 +891,6 @@
       try {
         localStorage.setItem(NAME_STORAGE_KEY, userNameInput.value.trim());
       } catch {}
-    });
-
-    dateInput.addEventListener("change", () => {
-      currentDate = dateInput.value || getDefaultDate();
-      subscribeCurrentDate();
     });
 
     function subscribeCurrentDate() {
@@ -916,7 +911,6 @@
     }
 
     async function init() {
-      dateInput.value = currentDate;
       try {
         const savedName = localStorage.getItem(NAME_STORAGE_KEY);
         if (savedName) userNameInput.value = savedName;
