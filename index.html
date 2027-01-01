@@ -280,6 +280,23 @@
       border-color: var(--done-border);
     }
 
+    .task-chip.locked {
+      background: #f1f5f9;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      opacity: 0.72;
+    }
+
+    .task-chip.locked .task-name {
+      color: #64748b;
+    }
+
+    .task-chip.locked .task-status {
+      background: #e2e8f0;
+      color: #64748b;
+      font-weight: 600;
+    }
+
     .task-name {
       font-size: 13px;
       font-weight: 800;
@@ -435,6 +452,7 @@
       font-size: 13px;
       color: var(--sub);
       line-height: 1.45;
+      white-space: pre-line;
     }
 
     .modal-actions {
@@ -540,7 +558,7 @@
         cols: 3,
         tasks: [
           { id: "2f_l_broom", label: "빗자루" },
-          { id: "2f_l_mop", label: "대걸레" },
+          { id: "2f_l_mop", label: "대걸레", requires: "2f_l_broom" },
           { id: "2f_l_rag", label: "손걸레" }
         ]
       },
@@ -550,7 +568,7 @@
         cols: 3,
         tasks: [
           { id: "2f_r_broom", label: "빗자루" },
-          { id: "2f_r_mop", label: "대걸레" },
+          { id: "2f_r_mop", label: "대걸레", requires: "2f_r_broom" },
           { id: "2f_r_rag", label: "손걸레" }
         ]
       },
@@ -560,7 +578,7 @@
         cols: 3,
         tasks: [
           { id: "3f_broom", label: "빗자루" },
-          { id: "3f_mop", label: "대걸레" },
+          { id: "3f_mop", label: "대걸레", requires: "3f_broom" },
           { id: "3f_rag", label: "손걸레" }
         ]
       },
@@ -570,7 +588,7 @@
         cols: 2,
         tasks: [
           { id: "3f_1f_broom", label: "빗자루" },
-          { id: "3f_1f_mop", label: "대걸레" }
+          { id: "3f_1f_mop", label: "대걸레", requires: "3f_1f_broom" }
         ]
       },
       {
@@ -579,7 +597,7 @@
         cols: 2,
         tasks: [
           { id: "1f_b1_broom", label: "빗자루" },
-          { id: "1f_b1_mop", label: "대걸레" }
+          { id: "1f_b1_mop", label: "대걸레", requires: "1f_b1_broom" }
         ]
       },
       {
@@ -788,9 +806,10 @@
 
         for (const task of filteredTasks) {
           const info = assignments[task.id];
+          const isLocked = !info && Boolean(task.requires) && !assignments[task.requires];
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "task-chip" + (info ? " assigned" : "");
+          btn.className = "task-chip" + (info ? " assigned" : isLocked ? " locked" : "");
 
           const nameSpan = document.createElement("span");
           nameSpan.className = "task-name";
@@ -798,19 +817,31 @@
 
           const statusSpan = document.createElement("span");
           statusSpan.className = "task-status";
-          statusSpan.textContent = info ? `#${info.order || "-"} ${info.name}` : "선택";
+          statusSpan.textContent = info
+            ? `#${info.order || "-"} ${info.name}`
+            : isLocked
+              ? "빗자루 먼저"
+              : "선택";
 
           btn.appendChild(nameSpan);
           btn.appendChild(statusSpan);
 
           btn.addEventListener("click", () => {
             if (info) {
+              const dependent = ALL_TASKS.find((t) => t.requires === task.id && assignments[t.id]);
+              const extraNote = dependent
+                ? `\n※ 같은 구역의 ${dependent.label}(${assignments[dependent.id].name}님) 배정은 유지됩니다.`
+                : "";
               openModal(
                 "구역 배정 취소",
-                `[${group.title} · ${task.label}] ${info.name}님 배정을 취소하고 빈 구역으로 되돌릴까요?`,
+                `[${group.title} · ${task.label}] ${info.name}님 배정을 취소하고 빈 구역으로 되돌릴까요?${extraNote}`,
                 "취소하기",
                 () => unassignTask(task.id)
               );
+              return;
+            }
+            if (isLocked) {
+              showToast("같은 구역의 빗자루를 먼저 체크해야 선택할 수 있어요!");
               return;
             }
             const myName = userNameInput.value.trim();
