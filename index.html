@@ -67,7 +67,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 9px;
     }
 
@@ -104,11 +104,13 @@
     h1 {
       margin: 0;
       font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 24px;
+      font-size: clamp(19px, 5.4vw, 24px);
       font-weight: 400;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.04em;
+      word-spacing: -0.04em;
       color: var(--text);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .date-badge {
@@ -116,10 +118,11 @@
       color: #8c652b;
       border: 1px solid #ead9b8;
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 5px 10px;
       font-family: "Jua", "Gowun Dodum", sans-serif;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 400;
+      letter-spacing: -0.02em;
       flex-shrink: 0;
       white-space: nowrap;
     }
